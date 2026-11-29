@@ -1,0 +1,15 @@
+{
+  "name": "lietuva-dev",
+  "description": "Skills for running a small Lithuanian company with Claude.",
+  "owner": {
+    "name": "lietuva-dev",
+    "url": "https://github.com/lietuva-dev"
+  },
+  "plugins": [
+    {
+      "name": "company-accounting",
+      "source": "./plugins/company-accounting",
+      "description": "A small Lithuanian UAB's monthly accounting with the state: what is due, payroll, the Sodra SAM drafted for you to sign, the payments, and VMI (coming)."
+    }
+  ]
+}

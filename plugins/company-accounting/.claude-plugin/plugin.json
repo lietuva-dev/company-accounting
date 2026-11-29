@@ -1,0 +1,11 @@
+{
+  "name": "company-accounting",
+  "version": "0.1.0",
+  "description": "A small Lithuanian UAB's monthly accounting with the state: what is due, payroll, the Sodra SAM drafted for you to sign, the payments, and VMI (coming).",
+  "homepage": "https://github.com/lietuva-dev/company-accounting",
+  "license": "MIT",
+  "author": {
+    "name": "lietuva-dev",
+    "url": "https://github.com/lietuva-dev"
+  }
+}
