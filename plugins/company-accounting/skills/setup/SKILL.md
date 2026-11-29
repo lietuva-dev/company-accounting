@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Use when @lietuva-mcp/sodra is not connected, its account tools answer how to set up an account, SODRA_USER or SODRA_PASSWORD is missing or refused, the company's company.md, filings.csv or private people file does not exist yet, or someone asks where employees' personal codes are kept.
+description: Use when @lietuva-mcp/sodra is not connected, its account tools answer how to set up an account, SODRA_USER or SODRA_PASSWORD is missing or refused, the company's company.md, filings.csv or private people file does not exist yet, there is no browser to sign in EDAS with, or someone asks where employees' personal codes are kept.
 ---
 
 # Setup
@@ -84,6 +84,17 @@ GPM313,2026-12,2027-01-15,,open,,,payouts made in December
 name,personCode,insuranceSeries,insuranceNumber
 Vardenis Pavardenis,<asmens kodas>,,
 ```
+
+## 4. A browser for signing
+
+The person signs in to EDAS themselves, in their own Chrome. For the clicks, in this order:
+
+1. Recommended: a browser tool that drives their own Chrome, such as the
+   [Selan browser extension](https://selan.ai/browser). If a click is rejected, use the scripts.
+2. The scripts in this plugin's `scripts/` folder (Node.js 22+, nothing to install), run from the plugin's folder:
+   `node scripts/browser.mjs start` opens EDAS in a Chrome of its own and the person signs in there;
+   `node scripts/browser.mjs status` then says "Signed in to EDAS."; `node scripts/browser.mjs stop` closes it.
+3. Neither: the person clicks through EDAS themselves.
 
 ## Privacy
 

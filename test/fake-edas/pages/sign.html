@@ -1,0 +1,9 @@
+<h1>Dokumento pasirašymas</h1>
+<iframe src="https://pasirasymas.test/sign?toDo=infra&frm_rec_id={{rec}}" width="600" height="300"></iframe>
+<script>
+  addEventListener('message', (event) => {
+    if (event.origin === 'https://pasirasymas.test' && event.data.signed) {
+      location.href = '/esd-forms/frm_sam_07/pgdf_0_ed.do?mode=view&storage=upf&frm_rec_id=' + event.data.signed;
+    }
+  });
+</script>
