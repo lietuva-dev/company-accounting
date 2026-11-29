@@ -26,8 +26,29 @@ claude plugin install company-accounting@lietuva-dev
 | [`@lietuva-mcp/sodra`](https://github.com/lietuva-mcp/sodra) | pay, deadlines, the SAM draft and its status | `claude mcp add sodra -e SODRA_USER=<user name> -e SODRA_PASSWORD=<password> -- npx -y @lietuva-mcp/sodra` |
 | `@lietuva-mcp/vmi` | GPM313 and VAT returns | coming; until then you file them in VMI's EDS |
 
-The user name and password are your EDAS DataService login; the `setup` skill shows where to turn it on. Signing in
-the browser uses whatever browser tool your Claude has; without one, you click through EDAS yourself.
+The user name and password are your EDAS DataService login; the `setup` skill shows where to turn it on.
+
+## Signing in your browser
+
+You sign in to EDAS yourself; then Claude does the clicks, in this order:
+
+1. Recommended: a browser tool that drives your own Chrome, such as the
+   [Selan browser extension](https://selan.ai/browser). If a click is rejected, use the scripts.
+2. The scripts in [`plugins/company-accounting/scripts`](plugins/company-accounting/scripts), when there is no such
+   tool or it cannot press EDAS's buttons.
+3. By hand: Claude gives you the link and the steps.
+
+| Script | Does |
+| --- | --- |
+| `node scripts/browser.mjs start` | opens EDAS in a Chrome of its own (profile `~/.company-accounting/chrome`, DevTools port 9333 on 127.0.0.1 only) for you to sign in; `status` says whether you are; `stop` closes it |
+| `node scripts/sodra-sign.mjs <draft link> --insurer <code>` | checks the draft, signs it with your mobile signature, shows the verification code, submits it |
+
+Node.js 22 or newer, nothing to install. The scripts drive your own signed-in browser, sign nothing without your PIN
+on your phone, and are unofficial: not made or checked by Sodra. Your personal code goes only into the script's
+hidden prompt or `SIGNER_PERSONAL_CODE`; it is never printed or saved. In EDAS, pressing "Registruoti" or "Pateikti"
+counts as your signature (EDAS rules, V-665 p. 5), so run it only for a draft you mean to submit.
+
+Tests: `node --test test/*.test.mjs` drives a real headless Chrome through a fake EDAS.
 
 ## How it works
 

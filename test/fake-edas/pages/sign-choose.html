@@ -1,0 +1,7 @@
+<form method="post" action="/sign?stage=get_cert&frm_rec_id={{rec}}">
+  <p>Pasirinkite pasirašymo būdą</p>
+  <label><input type="radio" name="infra" value="kortele"> Asmens tapatybės kortelė</label>
+  <label><input type="radio" name="infra" value="mobili"> Mobilusis parašas</label>
+  <label>Asmens kodas <input name="personCode"></label>
+  <input type="button" id="pushMe" value="Tęsti" onclick="this.form.submit()">
+</form>

@@ -1,6 +1,6 @@
 ---
 name: sodra-sam
-description: Use when drafting, signing, submitting or checking a Lithuanian employer's monthly SAM notice (Pranešimas apie apdraustuosius) in Sodra EDAS, before calling sodra_sam_draft or sodra_status, when EDAS answers C2579 or a SAM comes back ERR, or when it is unclear whether the MMA floor applies to someone's pay.
+description: Use when drafting, signing, submitting or checking a Lithuanian employer's monthly SAM notice (Pranešimas apie apdraustuosius) in Sodra EDAS, before calling sodra_sam_draft or sodra_status, when EDAS answers C2579 or a SAM comes back ERR, when running scripts/sodra-sign.mjs, or when it is unclear whether the MMA floor applies to someone's pay.
 ---
 
 # SAM in Sodra EDAS
@@ -86,9 +86,22 @@ exception Sodra lists applies ([Sodra's rates](https://sodra.lt/imoku-tarifai/im
 
 ## Sign in EDAS
 
-Do these clicks with whatever browser tool drives the person's own browser, where they are signed in to EDAS
-(draudejai.sodra.lt) with Smart-ID or Mobile-ID; they sign in themselves. No such tool: give them the link and these
-steps.
+The person signs in to EDAS (draudejai.sodra.lt) themselves, with Smart-ID or Mobile-ID, in their own Chrome. The
+steps below, in this order:
+
+1. Recommended: a browser tool that drives their own Chrome, such as the
+   [Selan browser extension](https://selan.ai/browser). If a click is rejected (the tool says the page rejected its
+   scripted click or typing), use the scripts.
+2. The scripts, in this plugin's `scripts/` folder (see `setup`): `node scripts/browser.mjs start`, the person signs
+   in, then `node scripts/sodra-sign.mjs <link> --insurer <insurer code> --check-only` (steps 2 and 3): its DRAFT
+   line must match the draft's totals. Then the same without `--check-only` (steps 3 to 8); exit 0 only when
+   submitted, and wherever a page differs it stops and prints the page. The personal code only through the script's
+   hidden prompt (the person runs it in their own terminal) or `SIGNER_PERSONAL_CODE` in the environment Claude was
+   started from: never as an argument, never in chat. Run it in the background and show `VERIFICATION CODE NNNN` to
+   the person the moment it prints, as in step 5.
+3. Neither: give the person the link and these steps.
+
+Steps:
 
 1. `sodra_status` (DRF) gives a fresh link ("Sign it in EDAS"). Open it.
 2. The draft shows the right insurer code, period, people and the totals of the draft's answer. Otherwise stop.
